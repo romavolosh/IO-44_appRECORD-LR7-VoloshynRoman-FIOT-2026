@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Звіт ЛР №7 — Web Storage, асинхронність, проміси</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #222; }
+    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; border-radius: 6px; font-size: 0.9rem; }
+    img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+    .shot { margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Звіт з лабораторної роботи №7</h1>
+  <p><strong>Тема:</strong> Web-сховище. Web Storage API. Модульність коду. Node.js. JSON. Асинхронність. Проміси. HTTP-запити. REST API. AJAX. Крос-доменні запити. Пагінація. CRUD.</p>
+  <p><strong>Студент:</strong> Волошин Роман Ігорович, ІО-44, ФІОТ, 2026.</p>
+
+  <h2>1. Тема, мета, посилання</h2>
+  <p><strong>Мета:</strong> набути навичок створення модального вікна, макета галереї довільних зображень і закріпити делегування подій.</p>
+  <ul>
+    <li>Репозиторій звітного документа: <a href="https://github.com/romavolosh/IO-44_appRECORD-LR7-VoloshynRoman-FIOT-2026">IO-44_appRECORD-LR7-VoloshynRoman-FIOT-2026</a>; жива сторінка: <a href="https://romavolosh.github.io/IO-44_appRECORD-LR7-VoloshynRoman-FIOT-2026/">romavolosh.github.io/IO-44_appRECORD-LR7-VoloshynRoman-FIOT-2026</a></li>
+    <li>Власний застосунок: <a href="https://romavolosh.github.io/web-fe/">romavolosh.github.io/web-fe</a></li>
+  </ul>
+
+  <h2>2. Завдання №1. Галерея і модальне вікно</h2>
+  <p>Галерея з масиву <code>images</code> (поля <code>preview</code>, <code>original</code>, <code>description</code>), розмітка в <code>ul.gallery</code>, делегування кліку на <code>ul.gallery</code>, бібліотека basicLightbox з CDN jsDelivr.</p>
+<pre>const images = [
+  {
+    preview: "...",
+    original: "...",
+    description: "...",
+  },
+];
+
+gallery.addEventListener("click", (event) =&gt; {
+  // делегування: отримати посилання на велике зображення
+});</pre>
+  <div class="shot"><p><strong>Скріншот галереї:</strong></p><img src="img/gallery.png" alt="Галерея"></div>
+  <div class="shot"><p><strong>Скріншот модального вікна:</strong></p><img src="img/lightbox.png" alt="Модальне вікно"></div>
+
+  <h2>3. Завдання №2. Форма зворотного зв’язку</h2>
+  <p>Збереження полів <code>email</code> і <code>message</code> у localStorage за ключем <code>feedback-form-state</code>, відновлення при завантаженні, перевірка перед відправленням.</p>
+<pre>const formData = { email: "", message: "" };
+
+form.addEventListener("input", (event) =&gt; {
+  formData[event.target.name] = event.target.value.trim();
+  localStorage.setItem("feedback-form-state", JSON.stringify(formData));
+});</pre>
+  <div class="shot"><p><strong>Скріншот форми і консолі:</strong></p><img src="img/feedback-form.png" alt="Форма зворотного зв’язку"></div>
+
+  <h2>4. Висновки</h2>
+  <p>Опановано делегування подій, модальні вікна, збереження стану форми в localStorage і роботу з бібліотекою через CDN.</p>
+
+  <!-- Скріншоти: покласти у папку img/ з вказаними іменами файлів -->
+</body>
+</html>
